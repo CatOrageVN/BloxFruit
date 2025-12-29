@@ -1,0 +1,178 @@
+-- 🍊 MeoCamHub By MeoCam
+-- PRIVATE AUTO HUB (NO PVP)
+
+---------------------------
+-- CONFIG
+---------------------------
+getgenv().MeoCamHub = {
+    Farm = true,
+    Quest = true,
+    Boss = true,
+    Elite = true,
+
+    Fruit = {Collect=true, Random=true, Store=true},
+    Sea = {Sea2=true, Sea3=true},
+    Raid = true,
+    FruitV2 = true,
+    RaceV4 = true,
+
+    Weapons = {AllMelee=true, GodHuman=true, AllSwords=true},
+    Protection = {AntiAFK=true, FPSBoost=false}
+}
+
+---------------------------
+-- UI (FULLSCREEN + STATUS)
+---------------------------
+local Players = game:GetService("Players")
+local LP = Players.LocalPlayer
+
+local Gui = Instance.new("ScreenGui", game.CoreGui)
+Gui.Name = "MeoCamHub"
+Gui.IgnoreGuiInset = true
+Gui.ResetOnSpawn = false
+
+local StatusBar = Instance.new("TextLabel", Gui)
+StatusBar.Size = UDim2.new(1,0,0,42)
+StatusBar.Position = UDim2.new(0,0,0,0)
+StatusBar.BackgroundColor3 = Color3.fromRGB(14,14,14)
+StatusBar.TextColor3 = Color3.fromRGB(255,165,0)
+StatusBar.Font = Enum.Font.GothamBold
+StatusBar.TextSize = 18
+StatusBar.TextXAlignment = Enum.TextXAlignment.Left
+StatusBar.PaddingLeft = UDim.new(0,12)
+StatusBar.Text = "🍊 MeoCamHub | Initializing..."
+
+local function SetStatus(txt)
+    StatusBar.Text = "🍊 MeoCamHub | "..txt
+end
+
+---------------------------
+-- PROTECTION
+---------------------------
+if MeoCamHub.Protection.AntiAFK then
+    for _,c in pairs(getconnections(LP.Idled)) do
+        c:Disable()
+    end
+    SetStatus("Anti AFK Enabled")
+end
+
+---------------------------
+-- MODULE STUBS (READY)
+---------------------------
+local Modules = {}
+
+Modules.Farm = function()
+    if MeoCamHub.Farm then
+        SetStatus("Auto Farming Level")
+        -- hook farm logic here
+    end
+end
+
+Modules.Quest = function()
+    if MeoCamHub.Quest then
+        SetStatus("Doing Quest")
+        -- hook quest logic here
+    end
+end
+
+Modules.Boss = function()
+    if MeoCamHub.Boss then
+        SetStatus("Farming Boss")
+        -- hook boss logic here
+    end
+end
+
+Modules.Elite = function()
+    if MeoCamHub.Elite then
+        SetStatus("Elite Hunter")
+        -- hook elite logic here
+    end
+end
+
+Modules.Fruit = function()
+    if MeoCamHub.Fruit.Collect then
+        SetStatus("Collecting Fruits")
+        -- hook collect logic here
+    end
+    if MeoCamHub.Fruit.Random then
+        SetStatus("Random Fruit")
+        -- hook random logic here
+    end
+    if MeoCamHub.Fruit.Store then
+        SetStatus("Storing Fruits")
+        -- hook store logic here
+    end
+end
+
+Modules.Sea = function()
+    if MeoCamHub.Sea.Sea2 then
+        SetStatus("Progressing to Sea 2")
+        -- hook sea2 logic here
+    end
+    if MeoCamHub.Sea.Sea3 then
+        SetStatus("Progressing to Sea 3")
+        -- hook sea3 logic here
+    end
+end
+
+Modules.Raid = function()
+    if MeoCamHub.Raid then
+        SetStatus("Auto Raid (Fragments)")
+        -- hook raid logic here
+    end
+end
+
+Modules.Weapons = function()
+    if MeoCamHub.Weapons.GodHuman then
+        SetStatus("Checking GodHuman Requirements")
+        -- hook godhuman logic here
+    end
+end
+
+Modules.FruitV2 = function()
+    if MeoCamHub.FruitV2 then
+        SetStatus("Checking Fruit V2")
+        -- hook fruit v2 logic here
+    end
+end
+
+Modules.RaceV4 = function()
+    if MeoCamHub.RaceV4 then
+        SetStatus("Checking Race V4")
+        -- hook v4 logic here
+    end
+end
+
+---------------------------
+-- SCHEDULER
+---------------------------
+task.spawn(function()
+    while task.wait(1.5) do Modules.Farm() end
+end)
+task.spawn(function()
+    while task.wait(2.0) do Modules.Quest() end
+end)
+task.spawn(function()
+    while task.wait(3.0) do Modules.Boss() end
+end)
+task.spawn(function()
+    while task.wait(4.0) do Modules.Elite() end
+end)
+task.spawn(function()
+    while task.wait(5.0) do Modules.Fruit() end
+end)
+task.spawn(function()
+    while task.wait(6.0) do Modules.Sea() end
+end)
+task.spawn(function()
+    while task.wait(7.0) do Modules.Raid() end
+end)
+task.spawn(function()
+    while task.wait(8.0) do Modules.Weapons() end
+end)
+task.spawn(function()
+    while task.wait(9.0) do Modules.FruitV2() end
+end)
+task.spawn(function()
+    while task.wait(10.0) do Modules.RaceV4() end
+end)
