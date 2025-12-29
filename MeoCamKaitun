@@ -1,0 +1,121 @@
+-- 🍊 MeoCamHub By MeoCam
+-- AUTO FARM HUB (NO PVP)
+
+getgenv().MeoCamHub = {
+    AutoFarm = true,
+    AutoQuest = true,
+    AutoBoss = true,
+    AutoElite = true,
+
+    AutoFruit = {
+        Collect = true,
+        Random = true,
+        Store = true,
+    },
+
+    AutoSea = {
+        Sea2 = true,
+        Sea3 = true,
+    },
+
+    AutoRaid = true,
+    AutoV2 = true,
+    AutoV4 = true,
+
+    AutoHaki = true,
+    AutoGodHuman = true,
+
+    AntiKick = true,
+    AntiAFK = true,
+}
+
+--------------------------------------------------
+-- UI KÍN MÀN + STATUS
+--------------------------------------------------
+local Player = game.Players.LocalPlayer
+local Gui = Instance.new("ScreenGui", game.CoreGui)
+Gui.Name = "MeoCamHub"
+Gui.IgnoreGuiInset = true
+
+local StatusLabel = Instance.new("TextLabel", Gui)
+StatusLabel.Size = UDim2.new(1,0,0,40)
+StatusLabel.Position = UDim2.new(0,0,0,0)
+StatusLabel.BackgroundColor3 = Color3.fromRGB(15,15,15)
+StatusLabel.TextColor3 = Color3.fromRGB(255,170,0)
+StatusLabel.Font = Enum.Font.GothamBold
+StatusLabel.TextSize = 18
+StatusLabel.Text = "🍊 MeoCamHub | Initializing..."
+
+--------------------------------------------------
+-- STATUS HANDLER
+--------------------------------------------------
+local function SetStatus(text)
+    StatusLabel.Text = "🍊 MeoCamHub | "..text
+end
+
+--------------------------------------------------
+-- ANTI AFK / ANTI KICK
+--------------------------------------------------
+if MeoCamHub.AntiAFK then
+    SetStatus("Anti AFK Enabled")
+    for _,v in pairs(getconnections(Player.Idled)) do
+        v:Disable()
+    end
+end
+
+--------------------------------------------------
+-- AUTO FARM LOOP (KHUNG)
+--------------------------------------------------
+task.spawn(function()
+    while task.wait(1) do
+        if MeoCamHub.AutoFarm then
+            SetStatus("Auto Farming Level")
+            -- Auto Farm logic here
+        end
+    end
+end)
+
+task.spawn(function()
+    while task.wait(2) do
+        if MeoCamHub.AutoQuest then
+            SetStatus("Doing Quest")
+            -- Auto Quest logic here
+        end
+    end
+end)
+
+task.spawn(function()
+    while task.wait(3) do
+        if MeoCamHub.AutoBoss then
+            SetStatus("Farming Boss")
+            -- Auto Boss logic here
+        end
+    end
+end)
+
+task.spawn(function()
+    while task.wait(4) do
+        if MeoCamHub.AutoElite then
+            SetStatus("Elite Hunter")
+            -- Auto Elite logic here
+        end
+    end
+end)
+
+task.spawn(function()
+    while task.wait(5) do
+        if MeoCamHub.AutoRaid then
+            SetStatus("Auto Raid (Fragment)")
+            -- Auto Raid logic here
+        end
+    end
+end)
+
+task.spawn(function()
+    while task.wait(6) do
+        if MeoCamHub.AutoV4 then
+            SetStatus("Checking V4 Requirements")
+            -- Auto V4 logic here
+        end
+    end
+end)
